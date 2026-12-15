@@ -1,6 +1,10 @@
 /* Hero blur blobs: small, faint, and moved by JavaScript (drift + cursor attraction) in app.js.
    Colour is #9A1840. */
 .hero-bg, .blob-bg { position: relative; }
+/* whole-page blobs (home): cover the full page behind everything, so there is no seam under the header */
+body { position: relative; }   /* blobs span the whole page, header included */
+.page-bg { isolation: isolate; }
+.page-bg > .blobs { z-index: -1; }
 .hero-bg .hero, .blob-bg .about-hero { position: relative; z-index: 1; }
 
 .blobs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
@@ -16,6 +20,9 @@
 .blobs i:nth-child(1) { width: 200px; height: 130px; }
 .blobs i:nth-child(2) { width: 230px; height: 140px; }
 .blobs i:nth-child(3) { width: 170px; height: 110px; opacity: 0.8; }
+.blobs i:nth-child(4) { width: 220px; height: 140px; }
+.blobs i:nth-child(5) { width: 200px; height: 130px; opacity: 0.8; }
+.blobs i:nth-child(6) { width: 240px; height: 150px; }
 
 @media (max-width: 700px) {
   .blobs i:nth-child(3) { display: none; }

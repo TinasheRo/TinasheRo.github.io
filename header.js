@@ -12,24 +12,24 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.rh-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:0 auto;padding-block:24px;color:#31010f;font-family:"DM Sans",Arial,sans-serif;position:relative;z-index:30}' +
+    '.rh-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:min(1320px,calc(100% - 48px));margin:0 auto;padding-block:24px;color:#31010f;font-family:var(--sans,"Roboto",system-ui,Arial,sans-serif);font-weight:400;font-size:var(--r-fs-p,1rem);line-height:var(--r-lh-p,1.5rem);letter-spacing:var(--ls-body,-0.01em);position:relative;z-index:30}' +
     '.rh-header *{box-sizing:border-box}' +
     '.rh-header a{color:inherit;text-decoration:none}' +
     '.rh-header a:focus-visible{outline:2px solid #9a1840;outline-offset:4px}' +
-    '.rh-brand{display:flex;align-items:center;gap:10px;font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:600}' +
+    '.rh-brand{display:flex;align-items:center;gap:10px;font-family:var(--serif,"EB Garamond",Georgia,serif);font-style:italic;font-size:var(--g-fs-p,1.25rem);line-height:var(--g-lh-p,1.5rem);font-weight:400;letter-spacing:var(--ls-head,-0.02em)}' +
     '.rh-brand img{width:34px;height:auto}' +
-    '.rh-nav{display:flex;gap:28px;font-size:14px}' +
+    '.rh-nav{display:flex;gap:28px;font-size:var(--r-fs-p,1rem);line-height:var(--r-lh-p,1.5rem)}' +
     '.rh-nav a:hover{color:#9a1840}' +
     '.rh-nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}' +
     '@media(max-width:480px){.rh-nav{gap:16px}}' +
     /* hide each page's own older header so only this one shows */
-    '#root>header,body>header:not(.rh-header){display:none!important}';
+    '#root header.site-header,#root>header,body>header:not(.rh-header){display:none!important}';
   document.head.appendChild(css);
 
-  if (!document.querySelector('link[href*="DM+Sans"]')) {
+  if (!document.querySelector('link[href*="Roboto"]')) {
     var f = document.createElement('link');
     f.rel = 'stylesheet';
-    f.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400&display=swap';
+    f.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Roboto:wght@400;500;700&display=swap';
     document.head.appendChild(f);
   }
 
@@ -88,16 +88,16 @@
     var css = document.createElement('style');
     css.textContent =
       'html{scroll-padding-top:72px;scroll-behavior:smooth}' +
-      '.rh-sub{position:sticky;top:0;z-index:25;background:var(--paper,#e7e0cb);border-bottom:1px solid rgb(49 1 15/16%);font-family:"DM Sans",Arial,sans-serif;color:#31010f}' +
+      '.rh-sub{position:sticky;top:0;z-index:25;background:var(--paper,#e7e0cb);border-bottom:1px solid rgb(49 1 15/16%);font-family:var(--sans,"Roboto",system-ui,Arial,sans-serif);letter-spacing:var(--ls-body,-0.01em);color:#31010f}' +
       '.rh-sub *{box-sizing:border-box}' +
       '.rh-sub-row{display:flex;align-items:center;gap:24px;width:min(1320px,calc(100% - 48px));margin:0 auto;min-height:58px}' +
       '.rh-sub a{color:inherit;text-decoration:none}' +
-      '.rh-back{flex:none;padding:6px 14px;border:1px solid rgb(49 1 15/40%);border-radius:999px;font-size:13px;font-weight:600}' +
+      '.rh-back{flex:none;padding:6px 14px;border:1px solid rgb(49 1 15/40%);border-radius:999px;font-size:var(--r-fs-sm,.75rem);line-height:var(--r-lh-sm,1.25rem);font-weight:500}' +
       '.rh-back:hover{background:#31010f;color:#e7e0cb}' +
-      '.rh-sub nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;font-size:13px;white-space:nowrap}' +
+      '.rh-sub nav{display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;font-size:var(--r-fs-sm,.75rem);line-height:var(--r-lh-sm,1.25rem);white-space:nowrap}' +
       '.rh-sub nav a{padding-block:16px;border-bottom:2px solid transparent}' +
       '.rh-sub nav a:hover{color:#9a1840}' +
-      '.rh-sub nav a.on{border-color:#9a1840;color:#9a1840;font-weight:600}' +
+      '.rh-sub nav a.on{border-color:#9a1840;color:#9a1840;font-weight:500}' +
       '.rh-sub a:focus-visible{outline:2px solid #9a1840;outline-offset:3px}' +
       '.rh-bar{position:absolute;bottom:-1px;left:0;height:2px;background:#9a1840}' +
       '@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}';

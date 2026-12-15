@@ -12,7 +12,7 @@ const PROJECTS = [
   {
     title: 'Resource Directory',
     href: 'resource-directory.html',
-    read: '5 min',
+    read: '5 mins',
     cta: 'View client work',
     tags: 'UX Design · Development',
     image: 'assets/112f4.png',
@@ -22,7 +22,7 @@ const PROJECTS = [
   {
     title: 'Foxlove Revenue',
     href: 'foxlove-revenue.html',
-    read: '7 min',
+    read: '7 mins',
     slug: 'foxlove',
     locked: true,
     tags: 'UX Research · B2B SaaS',
@@ -33,7 +33,7 @@ const PROJECTS = [
   {
     title: 'Deep within',
     href: 'deep-within.html',
-    read: '6 min',
+    read: '6 mins',
     tags: 'UX design · Research',
     image: 'assets/hero-three-screens.png',
     alt: 'Three Deep within screens: Explore Meditation, Your mood Journal and an AI chat offering support',
@@ -42,7 +42,7 @@ const PROJECTS = [
   {
     title: 'Who Poisoned Pippy?',
     href: 'who-poisoned-pippy.html',
-    read: '7 min',
+    read: '7 mins',
     tags: 'Interactive narrative · UX design',
     image: 'assets/homepage_main_pip_1.gif',
     alt: 'Who Poisoned Pippy? homepage animation: hand-drawn comic panels in black and white with the text “Help us solve this case”',
@@ -66,32 +66,27 @@ function Header() {
 }
 
 function Hero() {
-  const blobs = React.useRef(null);
-  useHeroBlobs(blobs);
   return h('section', { className: 'hero-bg' },
-    h('div', { className: 'blobs', ref: blobs, 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
     h('div', { className: 'hero wrap' },
       h('h1', null, 'I’m ', h('em', null, 'Roseanne Hwami'), ' - I design digital experiences with people in mind.'),
       h('p', null, 'I’m studying Interactive Media at the University of York, where I’m exploring how research, psychology and design can make digital experiences more accessible.'),
       h('p', null, 'Currently, I’m designing for an early-stage B2B SaaS startup across account management, delivery and sales. Balancing user needs with business goals.')));
 }
 
-function ProjectCard({ project, index, onLocked }) {
-  const num = String(index + 1).padStart(2, '0');
+function ProjectCard({ project, onLocked }) {
   return h('li', null,
     h('article', null,
       h('a', {
         className: 'card-media', href: project.href || '#', 'aria-label': 'View ' + project.title + (project.locked ? ' (password protected)' : ''),
         onClick: project.locked ? (e) => { e.preventDefault(); onLocked(project, e.currentTarget); } : undefined,
       },
-        h('span', { className: 'badge' }, num),
-        h('span', { className: 'read-badge' }, project.read + ' read'),
-        h('img', { src: project.image, alt: project.alt }),
-        h('span', { className: 'card-cta', 'aria-hidden': 'true' }, project.locked ? 'Enter password' : (project.cta || 'View case study'), h('span', { className: 'arrow' }, ' →'))),
-      h('div', { className: 'card-head' },
-        h('h3', null, project.title),
-        h('span', { className: 'tags' }, project.tags)),
-      h('p', { className: 'card-text' }, project.text)));
+        h('span', { className: 'read-time' }, project.read + ' read'),
+        h('span', { className: 'card-img' },
+          h('img', { src: project.image, alt: project.alt }),
+          h('span', { className: 'card-overlay', 'aria-hidden': 'true' },
+            h('span', { className: 'card-title' }, project.title),
+            h('span', { className: 'tags' }, project.tags),
+            h('span', { className: 'card-cta' }, project.locked ? 'Enter password' : (project.cta || 'View case study'), h('span', { className: 'arrow' }, ' →')))))));
 }
 
 function Work({ onLocked }) {
@@ -149,12 +144,26 @@ function PasswordModal({ project, onClose }) {
         h('a', { href: 'mailto:roseannehwami@gmail.com?subject=' + encodeURIComponent(project.title + ' case study access') }, 'Get in touch.'))));
 }
 
+// Blob layout for the whole home page (positions are fractions of the page's width and height)
+const PAGE_BLOBS = [
+  { hx: 0.12, hy: 0.06, ax: 0.20, ay: 0.04, px: 17000, py: 23000, ph: 0.0, pull: 0.30 },
+  { hx: 0.50, hy: 0.03, ax: 0.24, ay: 0.03, px: 21000, py: 15000, ph: 2.0, pull: 0.24 },
+  { hx: 0.85, hy: 0.08, ax: 0.16, ay: 0.04, px: 19000, py: 27000, ph: 4.0, pull: 0.38 },
+  { hx: 0.25, hy: 0.42, ax: 0.22, ay: 0.05, px: 23000, py: 19000, ph: 1.0, pull: 0.28 },
+  { hx: 0.78, hy: 0.62, ax: 0.18, ay: 0.05, px: 18000, py: 25000, ph: 3.0, pull: 0.34 },
+  { hx: 0.20, hy: 0.84, ax: 0.22, ay: 0.04, px: 25000, py: 17000, ph: 5.0, pull: 0.26 },
+];
+
 function App() {
+  const blobs = React.useRef(null);
+  useHeroBlobs(blobs, PAGE_BLOBS);
   const [lock, setLock] = React.useState(null);
   const close = () => { lock && lock.el && lock.el.focus(); setLock(null); };
   return h(React.Fragment, null,
-    h(Header),
-    h('main', null, h(Hero), h(Work, { onLocked: (project, el) => setLock({ project, el }) })),
+    h('div', { className: 'page-bg' },
+      h('div', { className: 'blobs', ref: blobs, 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i'), h('i'), h('i')),
+      h(Header),
+      h('main', null, h(Hero), h(Work, { onLocked: (project, el) => setLock({ project, el }) }))),
     h(SiteFooter),
     lock && h(PasswordModal, { project: lock.project, onClose: close }));
 }

@@ -1,12 +1,12 @@
 /* Shared by the home and About hero: drifting, cursor-attracted blur blobs.
-   Usage: const ref = React.useRef(null); useHeroBlobs(ref); then render <div class="blobs" ref=ref><i/><i/><i/></div> */
-function useHeroBlobs(ref) {
+   Usage: const ref = React.useRef(null); useHeroBlobs(ref [, customLayout]); then render <div class="blobs" ref=ref><i/><i/><i/></div> */
+function useHeroBlobs(ref, custom) {
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const nodes = Array.from(el.children);
     // hx/hy: home position (fraction of hero), ax/ay: how far it wanders, px/py: ms per loop, pull: how strongly the cursor attracts it
-    const cfg = [
+    const cfg = custom || [
       { hx: 0.12, hy: 0.50, ax: 0.20, ay: 0.16, px: 17000, py: 23000, ph: 0.0, pull: 0.30 },
       { hx: 0.50, hy: 0.35, ax: 0.24, ay: 0.14, px: 21000, py: 15000, ph: 2.0, pull: 0.24 },
       { hx: 0.85, hy: 0.55, ax: 0.16, ay: 0.18, px: 19000, py: 27000, ph: 4.0, pull: 0.38 },
