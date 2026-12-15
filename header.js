@@ -29,7 +29,7 @@
   if (!document.querySelector('link[href*="Roboto"]')) {
     var f = document.createElement('link');
     f.rel = 'stylesheet';
-    f.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Roboto:wght@400;500;700&display=swap';
+    f.href = 'https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Roboto:wght@400;500;700&display=swap';
     document.head.appendChild(f);
   }
 

@@ -83,7 +83,7 @@ button, input { letter-spacing: var(--ls-body); }
 
 /* work */
 .work { padding-top: 32px; padding-bottom: 96px; scroll-margin-top: 32px; }
-.work h2 { margin-bottom: 24px; font-family: var(--serif); font-size: var(--g-fs-h5); font-weight: 400; line-height: var(--g-lh-h5); letter-spacing: var(--ls-head); }
+.work h2 { margin-bottom: 24px; font-family: var(--serif); font-size: var(--g-fs-sm); font-weight: 700; line-height: var(--g-lh-sm); letter-spacing: var(--ls-head); text-transform: uppercase; }
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 24px; }
 .card-media { position: relative; display: flex; flex-direction: column; height: clamp(280px, 28vw, 380px); overflow: hidden; border: 1px solid rgb(49 1 15 / 60%); border-radius: 6px; transition: border-color 0.3s, box-shadow 0.3s; }
 
@@ -124,6 +124,7 @@ button, input { letter-spacing: var(--ls-body); }
 
 @media (max-width: 860px) {
     .cards { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 32px 24px; }
 }
 @media (max-width: 480px) {
   .nav { gap: 16px; }
