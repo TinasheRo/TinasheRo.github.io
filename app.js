@@ -30,6 +30,16 @@ const PROJECTS = [
     alt: 'Foxlove Revenue sign-in screen',
     text: 'Led research and product design as the sole designer, interviewing 12 target users and translating insights into iterative designs and developer-ready handoffs.',
   },
+
+    {
+    title: 'Who Poisoned Pippy?',
+    href: 'who-poisoned-pippy.html',
+    read: '7 mins',
+    tags: 'Interactive narrative · UX design',
+    image: 'assets/who_poisoned_pip_mockup.gif',
+    alt: 'Who Poisoned Pippy? homepage animation: hand-drawn comic panels in black and white with the text “Help us solve this case”',
+    text: 'An interactive comic murder mystery told from two suspects’ perspectives. Designed the navigation and UI and laid out the comic chapters in a team of four.',
+  },
   {
     title: 'Deep within',
     href: 'deep-within.html',
@@ -39,15 +49,7 @@ const PROJECTS = [
     alt: 'Three Deep within screens: Explore Meditation, Your mood Journal and an AI chat offering support',
     text: "A meditation and self-care app designed to support users' wellbeing through guided sessions and mood journalling. Evaluated the prototype using think-aloud usability testing to identify navigation issues and inform design improvements.",
   },
-  {
-    title: 'Who Poisoned Pippy?',
-    href: 'who-poisoned-pippy.html',
-    read: '7 mins',
-    tags: 'Interactive narrative · UX design',
-    image: 'assets/homepage_main_pip_1.gif',
-    alt: 'Who Poisoned Pippy? homepage animation: hand-drawn comic panels in black and white with the text “Help us solve this case”',
-    text: 'An interactive comic murder mystery told from two suspects’ perspectives. Designed the navigation and UI and laid out the comic chapters in a team of four.',
-  },
+
 ];
 
 function Flourish() {
