@@ -166,3 +166,7 @@ button, input { letter-spacing: var(--ls-body); }
 .modal-help { margin-top: 20px; text-align: center; font-family: var(--sans); font-size: var(--r-fs-sm); line-height: var(--r-lh-sm); letter-spacing: var(--ls-body); }
 .modal-help a { text-decoration: underline; text-underline-offset: 3px; }
 .modal-help a:hover { color: var(--berry); }
+
+/* Foxlove: show the whole mockup instead of cropping it to fill the card */
+.card-media[href="foxlove-revenue.html"] { background: #6f6b66; }
+.cards li .card-media[href="foxlove-revenue.html"] .card-img img { object-fit: contain; object-position: center; transform: none; }

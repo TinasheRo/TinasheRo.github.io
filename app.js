@@ -15,7 +15,7 @@ const PROJECTS = [
     read: '5 mins',
     cta: 'View client work',
     tags: 'UX Design · Development',
-    image: 'assets/112f4.png',
+    image: 'resource_direc_assets/res_direct_mockup.png',
     alt: 'Resource Directory showing software lists by year of study',
     text: 'A central hub helping Interactive Media students find the tools, software and resources they need for their studies. 60 unique users · 328 visits in the first 2 months.',
   },
@@ -26,7 +26,7 @@ const PROJECTS = [
     slug: 'foxlove',
     locked: true,
     tags: 'UX Research · B2B SaaS',
-    image: 'assets/09d98.png',
+    image: 'assets/foxlove_laptop_mockup.jpg',
     alt: 'Foxlove Revenue sign-in screen',
     text: 'Led research and product design as the sole designer, interviewing 12 target users and translating insights into iterative designs and developer-ready handoffs.',
   },
@@ -69,7 +69,7 @@ function Hero() {
   return h('section', { className: 'hero-bg' },
     h('div', { className: 'hero wrap' },
       h('h1', null, 'I design thoughtful digital experiences that put people first. Based in Manchester, UK.'),
-      h('p', null, 'I’m studying Interactive Media at the University of York, where I’m exploring how research, psychology and design can make digital experiences more accessible.'),
+      h('p', null, 'I’m a final-year Interactive Media student at the University of York, interested in how psychology and design shape the way people interact with technology.'),
       h('p', null, 'Currently, I’m designing for an early-stage B2B SaaS startup across account management, delivery and sales. Balancing user needs with business goals.')));
 }
 

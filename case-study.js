@@ -161,11 +161,7 @@ function Page() {
     h(Sec, { id: 'problem', dark: true },
       h('h2', { className: 'prob-h' }, '“Interactive Media students were spending more time hunting for software and hardware information than actually learning how to use it.”'),
       h('p', { className: 'prob-cite' }, '— Lecturer from IM department'),
-      h('p', { className: 'prob-p' }, 'Every module had its own page, and every page organised things differently. First-year students needed to know what to install before a practical; returning students needed to find tutorials from earlier terms.'),
-      h('hr', { className: 'prob-rule' }),
-      h('p', { className: 'kicker' }, 'The everyday question'),
-      h('p', { className: 'big-q' }, '“What software would I need for creative coding?”'),
-      h('hr', { className: 'prob-rule' }),
+
       h('p', { className: 'prob-end' }, 'There was no single place to look. My job was to turn “everything is scattered everywhere” into something a student could open, search and immediately understand.')),
     h(Sec, { id: 'discovery' },
       h('h2', null, 'From scattered resources to a structured system.'),
