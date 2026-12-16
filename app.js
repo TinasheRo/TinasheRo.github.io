@@ -44,7 +44,7 @@ const PROJECTS = [
     title: 'Deep within',
     comingSoon: true,
     tags: 'UX design · Research',
-    image: 'assets/deep_within_mockup.png',
+    image: 'assets/Deep_within_mockup.png',
     alt: 'Three Deep within screens: Explore Meditation, Your mood Journal and an AI chat offering support',
     text: "A meditation and self-care app designed to support users' wellbeing through guided sessions and mood journalling. Evaluated the prototype using think-aloud usability testing to identify navigation issues and inform design improvements.",
   },
