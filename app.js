@@ -71,7 +71,7 @@ function Hero() {
     h('div', { className: 'hero wrap' },
       h('h1', null, 'I design thoughtful digital experiences that put people first. Based in Manchester, UK.'),
       h('p', null, 'I’m a final-year Interactive Media student at the University of York, interested in how psychology and design shape the way people interact with technology.'),
-      h('p', null, 'Currently, I’m designing for an early-stage B2B SaaS startup across account management, delivery and sales. Balancing user needs with business goals.')));
+      h('p', null, 'Currently, I work at Foxlove, an early-stage B2B SaaS startup, where I wear multiple hats across product design, user research and marketing, taking products from idea to working prototype.')));
 }
 
 function ProjectCard({ project, onLocked }) {
