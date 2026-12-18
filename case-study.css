@@ -197,3 +197,25 @@ html { scroll-padding-top: 80px; }
 .refl h3 { margin: 56px 0 14px; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 600; line-height: 1.15; }
 .refl h3:first-child { margin-top: 8px; }
 .refl p { margin: 0 0 18px; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.75; }
+/* video pitch */
+.pitch-cap { margin: 10px 0 0; font-size: 13px; color: var(--paper); }
+
+/* prototype carousel */
+.car-row { display: grid; grid-template-columns: 52px 1fr 52px; gap: 20px; align-items: center; }
+.car-btn { width: 52px; height: 52px; border: 1px solid rgb(49 1 15 / 40%); border-radius: 50%; background: none; color: var(--ink); font-size: 22px; cursor: pointer; }
+.car-btn:hover, .car-btn:focus-visible { background: var(--ink); color: var(--paper); }
+.car-text { max-width: 640px; margin: 28px auto 0; text-align: center; }
+.car-count { margin: 0 0 6px; font-size: 12px; letter-spacing: 0.12em; color: var(--berry); }
+.car-text h3 { margin: 0 0 8px; font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); font-weight: 600; }
+.car-text p:last-child { margin: 0; font-size: 15px; line-height: 1.6; }
+@media (max-width: 860px) { .car-row { grid-template-columns: 1fr 1fr; } .car-row .fig { grid-column: 1 / -1; grid-row: 1; } .car-btn { justify-self: center; } }
+
+/* hero subheading: tight to the title, clear space after (proximity) */
+.cs-hero h1 { margin-bottom: 12px; }
+.cs-sub { max-width: 720px; margin: 0 auto 56px; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.5; }
+.cs-hero h1 { margin-top: 0; }
+
+/* hero title + subheading: use the site type scale from styles.css (Garamond h2 / Roboto h6) */
+.cs-hero h1 { font-family: var(--serif); font-size: var(--g-fs-h2); font-weight: 400; line-height: var(--g-lh-h2); letter-spacing: var(--ls-head); }
+.cs-sub { font-family: var(--sans); font-size: var(--r-fs-h6); font-weight: 400; line-height: var(--r-lh-h6); letter-spacing: var(--ls-body); }
+.cs-hero h1 { font-weight: 600; }
