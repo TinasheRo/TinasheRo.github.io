@@ -35,22 +35,22 @@ const REVIEWS = [
 ];
 
 const PROJECTS = [
-  { id: 'interface', kind: 'Game', title: 'The Interface Is Lying To You', tools: 'HTML · CSS · JavaScript · Figma', cover: M('interface-homepage.gif', 'theinterface.gif'), span: 4, h: '360px',
+  { id: 'interface', kind: 'Game', title: 'The Interface Is Lying To You', tools: 'HTML · CSS · JavaScript · Figma', cover: M('interface-homepage.gif', 'theinterface.gif'), span: 8, h: '616px',
     blurb: 'A deception game that challenges how we blindly trust digital interfaces.',
     desc: 'A web-based deception game that challenges how we blindly trust digital interfaces. Inspired by early Macintosh aesthetics and anti-game design.',
     video: M('Sequence 01_06.mp4', 'Sequence 01_6.mp4', 'Sequence_01_06.mp4', 'Sequence_01_6.mp4', 'Seqence 01_06.mp4'), alt: 'Screen recording of The Interface Is Lying To You being played',
     role: 'Designer and Developer', duration: '14 weeks', itch: 'https://roseannehwami.itch.io/the-interface-is-lying-to-you', stats: '82 plays · 146 views · 4.2★ average from 5 ratings · Saved in 6 collections' },
-  { id: 'maze', kind: 'Game', title: 'Maze Runner', tools: 'p5.js · JavaScript', cover: A + 'play-maze.jpg', video: M('play-maze.mp4', '02.12.2025_21.56.52_REC-2.mp4', '02_12_2025_21_56_52_REC-2.mp4'), alt: 'Screen recording of the maze game', span: 2, h: '360px',
+  { id: 'maze', kind: 'Game', title: 'Maze Runner', tools: 'p5.js · JavaScript', cover: A + 'play-maze.jpg', video: M('play-maze.mp4', '02.12.2025_21.56.52_REC-2.mp4', '02_12_2025_21_56_52_REC-2.mp4'), alt: 'Screen recording of the maze game', span: 4, h: '300px',
     blurb: 'Collect the coins before time runs out. Press R to restart.' },
-  { id: 'scarborough', kind: 'Motion', title: 'Scarborough Trip Edit', tools: 'Adobe Premiere Pro', cover: A + 'play-scarborough.jpg', video: M('play-scarborough.mp4', '1080p 23.98.MP4', '1080p_23_98.MP4', '1080p 23.98.mp4', '1080p_23_98.mp4'), alt: 'Edited video of a trip to Scarborough', span: 2, h: '240px',
+  { id: 'scarborough', kind: 'Motion', title: 'Scarborough Trip Edit', tools: 'Adobe Premiere Pro', cover: A + 'play-scarborough.jpg', video: M('play-scarborough.mp4', '1080p 23.98.MP4', '1080p_23_98.MP4', '1080p 23.98.mp4', '1080p_23_98.mp4'), alt: 'Edited video of a trip to Scarborough', span: 4, h: '300px',
     blurb: 'A trip to Scarborough, edited with friends.' },
-  { id: 'character', kind: '3D / Character', title: 'Character Study', tools: 'Blender · Photoshop', cover: A + 'play-character.jpg', video: M('play-character.mp4', 'character dev.mp4', 'character_dev.mp4'), alt: 'Turnaround of a 3D character model', span: 2, h: '240px',
+  { id: 'character', kind: '3D / Character', title: 'Character Study', tools: 'Blender · Photoshop', cover: A + 'play-character.jpg', video: M('play-character.mp4', 'character dev.mp4', 'character_dev.mp4'), alt: 'Turnaround of a 3D character model', span: 3, h: '340px',
     blurb: 'A character modelled in 3D.' },
-  { id: 'zombies', kind: 'Game', title: 'Kill All the Zombies', tools: 'Unity · C#', cover: A + 'play-zombies.jpg', video: M('play-zombies.mp4', 'Zombie Attack.mp4', 'Zombie_Attack.mp4'), alt: 'Gameplay of a first-person zombie shooter', span: 2, h: '240px',
+  { id: 'zombies', kind: 'Game', title: 'Kill All the Zombies', tools: 'Unity · C#', cover: A + 'play-zombies.jpg', video: M('play-zombies.mp4', 'Zombie Attack.mp4', 'Zombie_Attack.mp4'), alt: 'Gameplay of a first-person zombie shooter', span: 3, h: '340px',
     blurb: 'A first-person survival game with a health bar and kill count.' },
-  { id: 'instagram', kind: 'Content', title: 'Social Media Edit', tools: 'Premiere Pro · Canva · Instagram', cover: A + 'play-instagram.jpg', video: M('play-instagram.mp4', 'Roseanne Hwami 50914HQ.mp4', 'Roseanne_Hwami_50914HQ.mp4'), alt: 'Vertical Instagram video for Black Heritage Student', span: 3, h: '300px',
+  { id: 'instagram', kind: 'Content', title: 'Social Media Edit', tools: 'Premiere Pro · Canva · Instagram', cover: A + 'play-instagram.jpg', video: M('play-instagram.mp4', 'Roseanne Hwami 50914HQ.mp4', 'Roseanne_Hwami_50914HQ.mp4'), alt: 'Vertical Instagram video for Black Heritage Student', span: 3, h: '340px',
     blurb: 'A vertical edit for Black Heritage Student.' },
-  { id: 'capcut', kind: 'Content', title: 'CapCut Edit', tools: 'Premiere Pro · Canva · CapCut', cover: A + 'play-capcut.jpg', video: M('play-capcut.mp4', 'Sequence 01_4.mp4', 'Sequence_01_4.mp4'), alt: 'Vertical edit made in CapCut', span: 3, h: '300px',
+  { id: 'capcut', kind: 'Content', title: 'CapCut Edit', tools: 'Premiere Pro · Canva · CapCut', cover: A + 'play-capcut.jpg', video: M('play-capcut.mp4', 'Sequence 01_4.mp4', 'Sequence_01_4.mp4'), alt: 'Vertical edit made in CapCut', span: 3, h: '340px',
     blurb: 'A short vertical edit built in CapCut.' },
 ];
 
@@ -63,24 +63,21 @@ function Header() {
       h('a', { key: l, href, ...(l === 'Play' && { 'aria-current': 'page' }), ...(l === 'Resume' && { target: '_blank', rel: 'noreferrer' }) }, l))));
 }
 
-function Card({ p, n, onOpen }) {
+function Card({ p, onOpen }) {
   const vid = useRef(null);
   const go = () => { const v = vid.current; v && v.play && v.play().catch(() => {}); };
   const stop = () => { const v = vid.current; if (v) { v.pause(); v.currentTime = 2; } };
-  return h('li', { style: { '--span': p.span, '--h': p.h } },
+  return h('li', { style: { '--h': p.h, '--span': p.span } },
     h('button', { type: 'button', className: 'pl-card', onClick: (e) => onOpen(p, e.currentTarget), onMouseEnter: go, onMouseLeave: stop, onFocus: go, onBlur: stop,
       'aria-haspopup': 'dialog', 'aria-label': (p.itch ? 'Open ' : 'Watch ') + p.title },
       h('span', { className: 'fig' },
         p.itch
           ? h(Img, { srcs: p.cover, alt: '', loading: 'lazy' })
-          : h('video', { ref: vid, muted: true, loop: true, playsInline: true, preload: 'metadata', poster: p.cover, 'aria-hidden': 'true' }, sources(p.video, '#t=2')),
-        h('span', { className: 'badge' }, String(n).padStart(2, '0')),
-        h('span', { className: 'play-dot', 'aria-hidden': 'true' }, p.itch ? '↗' : '▶')),
-      h('span', { className: 'meta' },
-        h('span', { className: 'kind' }, p.kind),
+          : h('video', { ref: vid, muted: true, loop: true, playsInline: true, preload: 'metadata', poster: p.cover, 'aria-hidden': 'true' }, sources(p.video, '#t=2'))),
+      h('span', { className: 'ov' },
         h('span', { className: 'ttl' }, p.title),
-        h('span', { className: 'sub' }, p.blurb),
-        h('span', { className: 'tools' }, p.tools))));
+        h('span', { className: 'tags' }, p.kind + ' · ' + p.tools),
+        h('span', { className: 'cta' }, p.itch ? 'View project ↗' : 'Watch ▶'))));
 }
 
 function fmt(s) { s = Math.floor(s || 0); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -160,14 +157,29 @@ function App() {
     h(Header),
     h('main', null,
       h('section', { className: 'pl-hero wrap' },
-        h('p', { className: 'pl-eyebrow' }, 'Play / In full bloom'),
         h('h1', null, 'My playground.'),
         h('p', { className: 'pl-sub' }, 'Games, video and character experiments beyond the case studies. Select any one to open it.')),
       h('section', { className: 'pl-sec' },
         h('div', { className: 'wrap' },
-          h('ul', { className: 'pl-grid' }, PROJECTS.map((p, i) => h(Card, { key: p.id, p, n: i + 1, onOpen: show })))))),
+          h('ul', { className: 'pl-grid' }, PROJECTS.map((p) => h(Card, { key: p.id, p, onOpen: show })))))),
     h(SiteFooter),
     open && h(Modal, { p: open, onClose: close }));
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(h(App));
+// Hide the Back / Overview / Projects / Contact bar if header.js adds it (it is not part of this page)
+(function hideSubnav() {
+  const strip = () => {
+    document.querySelectorAll('a, button, span, li').forEach((n) => {
+      if (n.textContent.trim() !== 'Overview') return;
+      let el = n.parentElement, bar = null;
+      while (el && el !== document.body && el.id !== 'root') {
+        const t = el.textContent.replace(/\s+/g, '');
+        if (t.length < 60 && /Projects/.test(t) && /Contact/.test(t)) { bar = el; el = el.parentElement; } else break;
+      }
+      if (bar) bar.style.display = 'none';
+    });
+  };
+  strip();
+  new MutationObserver(strip).observe(document.body, { childList: true, subtree: true });
+})();
