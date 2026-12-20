@@ -1,33 +1,18 @@
+const { useState, useEffect, createContext, useContext } = React;
 const h = React.createElement;
-const { useState, useEffect } = React;
+const Zoom = createContext(() => {});
 const A = 'assets/';
 
 const SECTIONS = [
-  ['overview', 'Overview'], ['opportunity', '01 / Opportunity'], ['narrative', '02 / Investigate'], ['research', '03 / Research'],
-  ['process', '04 / Process'], ['prototypes', '05 / Prototypes'], ['design-system', '06 / Design system'],
-  ['testing', '07 / Testing'], ['demonstration', '08 / Video demo'], ['reflection', '09 / Reflection'],
+  { id: 'overview', nav: 'Overview' },
+  { id: 'research', nav: '01 / Research', label: 'Grounded in research' },
+  { id: 'process', nav: '02 / Process', label: 'Process & collaboration' },
+  { id: 'prototypes', nav: '03 / Prototypes', label: 'Early prototypes' },
+  { id: 'design-system', nav: '04 / Design system', label: 'Design system' },
+  { id: 'testing', nav: '05 / Testing', label: 'Testing & learning' },
+  { id: 'demonstration', nav: '06 / Video demo', label: 'Video demonstration' },
+  { id: 'reflection', nav: '07 / Reflection', label: 'Reflection' },
 ];
-
-const SIDES = {
-  meowtrix: {
-    name: 'Madame Meowtrix', role: 'Maximillian’s wife and Pippy’s “close friend”',
-    blurb: 'She says Pippy meant nothing to her.',
-    clues: [
-      ['The marriage', 'She married Maximillian, but he was in it for the money.'],
-      ['A secret', 'She and Pippy were seeing each other in secret.'],
-      ['The threat', 'Pippy threatened her the night before he died.'],
-    ],
-  },
-  maximillian: {
-    name: 'Maximillian Munchkin', role: 'Pippy’s childhood friend',
-    blurb: 'He says they were close, but not together.',
-    clues: [
-      ['Old friends', 'He and Pippy grew up together.'],
-      ['The day before', 'He found out about the affair the day before Pippy died.'],
-      ['The silence', 'He told no one. Business came first.'],
-    ],
-  },
-};
 
 const SWATCHES = [
   ['Background colour', '#121212', '#f5f5f5'], ['Panel colour', '#1e1e1e', '#f5f5f5'],
@@ -35,83 +20,42 @@ const SWATCHES = [
   ['Secondary text colour', '#bdbdbd', '#121212'], ['Border colour', '#2a2a2a', '#f5f5f5'],
 ];
 
-function Figure({ src, alt, caption, onOpen }) {
-  return h('figure', { className: 'figure' },
-    h('button', { type: 'button', onClick: () => onOpen({ src, alt }), 'aria-label': 'Enlarge image: ' + alt },
-      h('img', { src: A + src, alt, loading: 'lazy' })),
+const SPRINTS = [
+  ['S1', 'Planning & concept', 'Weeks 4–5', 'Chose the concept and defined the cast.'],
+  ['S2', 'Skeleton', 'Weeks 6–7', 'Paper, Balsamiq and Figma prototypes.'],
+  ['S3', 'Narrative & comic production', 'Easter–Week 8', 'Scripted chapters for both perspectives.'],
+  ['S4', 'Integration', 'Weeks 9–11', 'Built the site in HTML, CSS and JavaScript.'],
+  ['S5', 'Testing & submission', 'Weeks 12–14', 'Final testing, submission and copyright appendix.'],
+];
+
+const Mini = ([title, text]) => h('div', { className: 'mini', key: title }, h('h4', null, title), h('p', null, text));
+
+function Fig({ src, alt, caption, label }) {
+  const [ok, setOk] = useState(true);
+  const zoom = useContext(Zoom);
+  return h('figure', { className: 'fig' },
+    ok
+      ? h('button', { className: 'fig-btn', onClick: () => zoom({ src, alt, caption }), 'aria-label': 'Enlarge image: ' + alt },
+          h('img', { src, alt, onError: () => setOk(false) }))
+      : h('div', { className: 'fig-empty' }, label || alt),
     caption && h('figcaption', null, caption));
 }
 
-function Lightbox({ img, onClose }) {
-  useEffect(() => {
-    const k = (e) => e.key === 'Escape' && onClose();
-    document.addEventListener('keydown', k);
-    return () => document.removeEventListener('keydown', k);
-  }, []);
-  return h('div', { className: 'lightbox', onClick: onClose, role: 'dialog', 'aria-modal': 'true', 'aria-label': img.alt },
-    h('img', { src: A + img.src, alt: img.alt }),
-    h('button', { onClick: onClose, 'aria-label': 'Close' }, '×'));
+function Carousel({ slides }) {
+  const [i, setI] = useState(0);
+  const n = slides.length;
+  const s = slides[i];
+  const go = (d) => setI((i + d + n) % n);
+  return h('div', { className: 'car', role: 'group', 'aria-roledescription': 'carousel', 'aria-label': 'Prototype iterations' },
+    h('div', { className: 'car-row' },
+      h('button', { type: 'button', className: 'car-btn', onClick: () => go(-1), 'aria-label': 'Previous slide' }, '←'),
+      h(Fig, { key: i, src: s.src, alt: s.alt, label: 'Add ' + s.src }),
+      h('button', { type: 'button', className: 'car-btn', onClick: () => go(1), 'aria-label': 'Next slide' }, '→')),
+    h('div', { className: 'car-text', 'aria-live': 'polite' },
+      h('p', { className: 'car-count' }, (i + 1) + ' / ' + n),
+      h('h3', null, s.title),
+      h('p', null, s.text)));
 }
-
-function SiteHeader() {
-  const links = [['Work', 'index.html#work'], ['About', 'about.html'], ['Email', 'mailto:roseannehwami@gmail.com'], ['Resume', 'Roseanne_Hwami_CV.pdf']];
-  return h('header', { className: 'cs-header wrap' },
-    h('a', { className: 'brand', href: 'index.html', 'aria-label': 'Rose + Anne, home' },
-      h('img', { className: 'brand-mark', src: 'assets/Brand__rose.svg', alt: '', width: 23, height: 23 }), 'Rose + Anne'),
-    h('nav', { className: 'nav', 'aria-label': 'Main' },
-      links.map(([l, href]) => h('a', { key: l, href, ...(l === 'Resume' && { target: '_blank', rel: 'noreferrer' }) }, l))));
-}
-
-function SubNav() {
-  const [active, setActive] = useState('overview');
-  const [pct, setPct] = useState(0);
-  useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((x) => x.isIntersecting && setActive(x.target.id)), { rootMargin: '-40% 0px -55% 0px' });
-    SECTIONS.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
-    const f = () => { const d = document.documentElement; setPct((d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100); };
-    f(); addEventListener('scroll', f, { passive: true });
-    return () => { io.disconnect(); removeEventListener('scroll', f); };
-  }, []);
-  return h('div', { className: 'subnav' },
-    h('div', { className: 'wrap subnav-row' },
-      h('a', { className: 'back', href: 'index.html#work' }, '← Back'),
-      h('nav', { 'aria-label': 'Case study sections' },
-        SECTIONS.map(([id, label]) => h('a', { key: id, href: '#' + id, className: active === id ? 'on' : '', 'aria-current': active === id ? 'true' : undefined }, label)))),
-    h('div', { className: 'bar', style: { width: pct + '%' } }));
-}
-
-function Mystery() {
-  const [side, setSide] = useState('meowtrix');
-  const [found, setFound] = useState({});
-  const [verdict, setVerdict] = useState('');
-  const s = SIDES[side];
-  const count = Object.keys(found).length;
-  const toggle = (k) => setFound((f) => { const n = { ...f }; n[k] ? delete n[k] : (n[k] = 1); return n; });
-  const accuse = (who) => setVerdict(count < 6
-    ? 'Not yet. You have found ' + count + ' of 6 clues. One side of the story is not enough to name ' + who + '.'
-    : who === 'Madame Meowtrix'
-      ? 'Correct. Pippy threatened her over their secret, and she silenced him. Maximillian knew and stayed quiet.'
-      : 'Incorrect. Maximillian knew about the affair and kept quiet, but he did not poison Pippy. Try again.');
-  return h('div', null,
-    h('div', { className: 'case' }, Object.entries(SIDES).map(([k, v]) =>
-      h('button', { key: k, className: 'side', 'aria-pressed': side === k, onClick: () => setSide(k) },
-        h('h3', null, v.name), h('p', null, v.role + '. ' + v.blurb)))),
-    h('div', { className: 'clues' }, s.clues.map(([t, d], i) => {
-      const key = side + i;
-      return h('button', { key, className: 'clue', 'aria-pressed': !!found[key], onClick: () => toggle(key) },
-        h('b', null, t), h('span', null, found[key] ? d : 'Tap to inspect'));
-    })),
-    h('div', { className: 'board', 'aria-live': 'polite' },
-      h('p', null, count + ' of 6 clues found. Read both perspectives, then submit your verdict.'),
-      h('div', { className: 'ctrl' },
-        ['Madame Meowtrix', 'Maximillian Munchkin'].map((n) => h('button', { key: n, className: 'suspect', onClick: () => accuse(n) }, 'Accuse ' + n)),
-        h('button', { className: 'btn', onClick: () => { setFound({}); setVerdict(''); } }, 'Reset')),
-      verdict && h('p', { className: 'verdict' }, verdict)));
-}
-
-const Glance = (items, note) => h(React.Fragment, null,
-  h('div', { className: 'glance' }, items.map(([b, l]) => h('div', { key: l }, h('b', null, b), h('span', null, l)))),
-  note && h('p', { className: 'note glance-note' }, note));
 
 function Palette() {
   const [msg, setMsg] = useState('');
@@ -127,130 +71,172 @@ function Palette() {
     msg && h('div', { className: 'toast', role: 'status' }, msg));
 }
 
-function Section({ id, label, title, sub, children }) {
-  return h('section', { id, className: 'sec' },
-    h('div', { className: 'wrap' },
-      label && h('p', { className: 'eyebrow' }, label),
-      h('h2', null, title), sub && h('p', { className: 'sub' }, sub), children));
+function Sec({ id, dark, children }) {
+  const s = SECTIONS.find((x) => x.id === id);
+  return h('section', { id, className: 'sec' + (dark ? ' dark' : '') },
+    h('div', { className: 'wrap' }, s.label && h('p', { className: 'eyebrow' }, s.nav.split(' / ')[0] + '  ' + s.label), children));
 }
 
-function Cols({ items, head }) {
-  return h('div', { className: 'cols' }, items.map(([t, d, k]) =>
-    h('div', { key: t }, k && h('p', { className: 'kicker' }, k), h('h3', null, t), h('p', null, d))));
+function useActive() {
+  const [active, setActive] = useState('overview');
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-25% 0px -65% 0px' });
+    SECTIONS.forEach((s) => { const el = document.getElementById(s.id); el && io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+  return active;
 }
 
-const SPRINTS = [
-  ['Sprint 1', 'Weeks 4–5', 'Planning & concept', 'Evaluated five project concepts, voted to combine a murder mystery with a comic-style story adaptation, and defined the cast and their relationships.'],
-  ['Sprint 2', 'Weeks 6–7', 'Skeleton', 'Formalised roles. Worked with a peer on paper prototypes and low-fidelity Balsamiq wireframes, then high-fidelity Figma prototypes for the introduction, perspective selection and case file.'],
-  ['Sprint 3', 'Easter–Week 8', 'Narrative & comic production', 'Each team member scripted assigned chapters across both perspectives, covering scene description, dialogue and panel sequence.'],
-  ['Sprint 4', 'Weeks 9–11', 'Integration', 'Built the homepage, chapter layouts and perspective pages in HTML, CSS and JavaScript.'],
-  ['Sprint 5', 'Weeks 12–14', 'Testing & submission', 'Brought artwork, interface and development together for testing and submission. Compiled the copyright appendix ahead of the 27 May deadline.'],
-];
+function SiteHeader() {
+  const links = [['Work', 'index.html#work'], ['About', 'about.html'], ['Play', 'play.html'], ['Resume', 'Roseanne_Hwami_CV.pdf']];
+  return h('header', { className: 'cs-header wrap' },
+    h('a', { className: 'brand', href: 'index.html', 'aria-label': 'Rose + Anne, home' },
+      h('img', { className: 'brand-mark', src: 'assets/Brand__rose.svg', alt: '', width: 23, height: 23 }), 'Rose + Anne'),
+    h('nav', { className: 'nav', 'aria-label': 'Main' },
+      links.map(([l, href]) => h('a', { key: l, href, ...(l === 'Resume' && { target: '_blank', rel: 'noreferrer' }) }, l))));
+}
 
-function Process() {
-  const [i, setI] = useState(0);
-  const [k, w, t, d] = SPRINTS[i];
-  return h('div', null,
-    h('div', { className: 'tabs', role: 'tablist' }, SPRINTS.map((x, n) =>
-      h('button', { key: n, role: 'tab', className: 'tab', 'aria-selected': i === n, onClick: () => setI(n) }, x[0] + ' · ' + x[1]))),
-    h('div', { className: 'panel', role: 'tabpanel' }, h('h3', null, t), h('p', null, d)));
+function SubNav({ active }) {
+  const [pct, setPct] = useState(0);
+  useEffect(() => {
+    const f = () => { const d = document.documentElement; setPct((d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100); };
+    f(); addEventListener('scroll', f, { passive: true });
+    return () => removeEventListener('scroll', f);
+  }, []);
+  return h('div', { className: 'subnav' },
+    h('div', { className: 'wrap subnav-row' },
+      h('a', { className: 'back', href: 'index.html#work' }, '← Back'),
+      h('nav', { 'aria-label': 'Case study sections' },
+        SECTIONS.map((s) => h('a', { key: s.id, href: '#' + s.id, className: active === s.id ? 'on' : '', 'aria-current': active === s.id ? 'true' : undefined }, s.nav)))),
+    h('div', { className: 'bar', style: { width: pct + '%' } }));
+}
+
+const Glance = (items, note) => h(React.Fragment, null,
+  h('div', { className: 'glance' }, items.map(([b, l]) => h('div', { key: l }, h('b', null, b), h('span', null, l)))),
+  note && h('p', { className: 'note glance-note' }, note));
+
+function Hero() {
+  const meta = [
+    ['Timeline', ['14 weeks']],
+    ['Collaboration', ['Team of four']],
+    ['Role', ['UI Designer', 'Project Coordinator']],
+    ['Tools', ['Figma', 'Balsamiq', 'Google Sheets']],
+  ];
+  return h('div', { id: 'overview', className: 'wrap' },
+    h('div', { className: 'cs-hero' },
+      h('h1', null, 'Who Poisoned Pippy?'),
+      h('p', { className: 'cs-sub' }, 'An interactive murder mystery in the browser, told from two sides.'),
+      h(Fig, { src: A + 'homepage_main_pip.gif', alt: 'The Who Poisoned Pippy? homepage, with the title and two suspects drawn in white line art on black', label: 'Add ' + A + 'homepage_main_pip.gif' })),
+    h('dl', { className: 'meta' }, meta.map(([k, v]) => h('div', { key: k }, h('dt', null, k), v.map((line) => h('dd', { key: line }, line))))),
+    h('div', { className: 'intro' },
+      h('p', { className: 'eyebrow' }, 'Overview & contribution'),
+      h('p', null, 'Co-leading website design and layout within a team of four. Managed project documentation and supported team collaboration through Agile methodologies to create an engaging interactive mystery experience.')),
+    h('p', { className: 'eyebrow' }, 'Impact'),
+    Glance([['Shortlisted', 'for the showcase'], ['78%', 'final project mark']]));
+}
+
+function Page() {
+  return h(React.Fragment, null,
+    h(Hero),
+
+    h(Sec, { id: 'research' },
+      h('p', { className: 'lede', style: { marginBottom: 32 } }, 'The concept was grounded in Murray’s (1997) framework for compelling digital narrative: agency, immersion and transformation.'),
+      h('div', { className: 'cols3', style: { marginTop: 0 } }, [
+        ['Agency', 'Players choose which clues to examine.'],
+        ['Immersion', 'Scripted dialogue and scene composition place the player inside a suspect’s perspective.'],
+        ['Transformation', 'The second perspective reveals new information and changes the player’s reading of events.'],
+      ].map(Mini)),
+      h('p', { className: 'lede', style: { marginTop: 48 } }, 'The two-perspective structure answers what Murray calls an “encyclopedic” experience: no single viewpoint is sufficient. The full picture only emerges once both accounts have been weighed against each other, mirroring how real investigations work.'),
+      h('div', { className: 'pair', style: { marginTop: 0 } },
+        h('div', null, h('h3', null, 'The Boat'), h('p', null, 'SBS & The Pixel Hunt, 2015. A story told as scrolling comic panels in a browser. This informed the chapter-by-chapter structure, preventing players from skipping ahead.')),
+        h('div', null, h('h3', null, 'Duck Detective: The Secret Salami'), h('p', null, 'Happy Broccoli Games, 2024. Short, character-specific dialogue carries personality, motive and unreliability without long exposition, the model for how each suspect speaks.'))),
+      h('div', { style: { marginTop: 48 } },
+        h(Fig, { src: A + 'Formative_Flowchart_drawio.png', alt: 'Flowchart: pick a suspect’s perspective, see all perspectives, then pick who did the murder', label: 'Add ' + A + 'Formative_Flowchart_drawio.png', caption: 'Early investigation flow · Detail from the original planning diagram' }))),
+
+    h(Sec, { id: 'process' },
+      h('h2', null, 'Running the project with agile methodologies.'),
+      h('p', { className: 'lede' }, 'As project coordinator, I helped keep a 14-week project spanning visual art, writing, interface design and front-end development moving in parallel. Five sprints let design, scripting and development progress together instead of waiting on each other.'),
+      h('div', { className: 'panel' },
+        h('header', null, h('h3', null, 'Five sprints'), h('p', null, '14 weeks, team of four')),
+        h('ul', null, SPRINTS.map(([k, t, w, d]) =>
+          h('li', { key: k }, h('span', null, k), h('div', null, h('b', null, t + ' · ' + w), h('br'), d))))),
+      h('div', { className: 'refl', style: { marginTop: 64 } },
+        h('h3', null, 'Keeping the whole team in view'),
+        h('p', null, 'As project coordinator, we didn’t have a way to track our progress, so I created and maintained a shared task tracker in Google Sheets. Every task had a named owner, a priority and a weekly status, so anyone could see where the project stood and step in early when something was stuck.')),
+      h(Fig, { src: A + 'task_tracker.png', alt: 'Google Sheets task tracker with assignee, role, status, priority and due date columns', label: 'Add ' + A + 'task_tracker.png', caption: 'Task tracker · Prioritisation, ownership and weekly status across the sprints' })),
+
+    h(Sec, { id: 'prototypes' },
+      h('h2', null, 'From paper sketches to interface wireframes.'),
+      h('p', { className: 'lede' }, 'We worked low-tech first: paper, then Balsamiq, then Figma, then HTML and CSS. A 12-column grid was adopted at the wireframe stage and carried into the final build, cutting down on translation errors later.'),
+      h(Carousel, { slides: [
+        { src: A + 'relationship_pip.png', alt: 'Hand-drawn relationship map linking Maximus, Meowtrix and Pippy', title: 'Relationship map', text: 'Hand-mapped who lied to whom, and who had a reason to want Pippy gone.' },
+        { src: A + 'Case_file_-2.png', alt: 'Suspect case file for Madame Meowtrix with five locked evidence slots', title: 'Character dossier', text: 'Concepts for the case file, with locked evidence slots that fill as players investigate.' },
+        { src: A + 'balsamiq_1.png', alt: 'Balsamiq wireframes: launch page, opening story and choose perspective screen, with team comments', title: 'Low-fidelity wireframes', text: 'Launch page, opening story and perspective selection, refined with team comments before Figma.' }] })),
+
+    h(Sec, { id: 'design-system' },
+      h('h2', null, 'Defining the visual language before development.'),
+      h('p', { className: 'lede' }, 'Before development began, I worked with the team to define the design system in Figma: colour, typography and core UI components, so everyone designing or building a page shared the same reference.'),
+      h('p', { className: 'lede' }, 'The palette uses a near-black background and dark panels for a noir tone, off-white text for legibility without harsh contrast, and a single deep-red accent (#C1121F) for interactive elements, highlighted names and clues. This teaches players to read red as interactive without needing instructions.'),
+      h(Palette),
+      // TYPOGRAPHY: replace with your own typography image
+      h('div', { style: { marginTop: 48 } },
+        h(Fig, { src: A + 'typography.png', alt: 'Design system typography', label: 'Add ' + A + 'typography.png', caption: 'Design system · Typography' })),
+      h('p', { className: 'lede', style: { marginTop: 40, marginBottom: 0 } }, 'Base type sizes were set in Figma as fixed pixel values, then translated into fluid clamp() values in CSS. This preserved the proportional relationship between headings, subheadings and body text across screen sizes.')),
+
+    h(Sec, { id: 'testing' },
+      h('h2', null, 'Watching real visitors investigate.'),
+      h('p', { className: 'lede' }, 'Who Poisoned Pippy? was exhibited at the Interactive Media Showcase on a public display, for visitors to pick up and play without instructions from the team. Watching them became a form of guerrilla testing: informal usability observation of real visitors, rather than a structured session.'),
+      h('div', { className: 'compare' },
+        h(Fig, { src: A + 'whopoisonedpip_showcase.jpeg', alt: 'The game on a monitor at the showcase, with crime scene tape on a black curtain behind', label: 'Add ' + A + 'whopoisonedpip_showcase.jpeg', caption: 'Interactive Media Showcase · Public-display play' }),
+        h(Fig, { src: A + 'player_dropoff.gif', alt: 'Screen recording of the end of the page, where players had to select the next page', label: 'Add ' + A + 'player_dropoff.gif', caption: 'Where players dropped off · End of the page' })),
+      h('div', { className: 'refl', style: { marginTop: 64 } },
+        h('h3', null, 'If I had more time'),
+        h('p', null, 'I would focus on whether the experience makes sense to users. At the showcase I watched several players drop off when they reached the end of the page and had to select the next page to continue.'))),
+
+    h(Sec, { id: 'demonstration', dark: true },
+      h('h2', null, 'Video demonstration'),
+      h('p', { className: 'lede' }, 'A preview of the interactive mystery experience and its two-perspective narrative.'),
+      h('video', { className: 'video', controls: true, playsInline: true, preload: 'metadata', 'aria-label': 'Screen recording of Who Poisoned Pippy? being played' },
+        h('source', { src: A + 'video_whopoisonedpippy.mp4', type: 'video/mp4' })),
+      h('p', { className: 'pitch-cap' }, 'Walkthrough · Exploring scenes, collecting clues and submitting a verdict')),
+
+    h(Sec, { id: 'reflection' },
+      h('h2', null, 'Designing for accessibility and feasibility, not just aesthetics.'),
+      h('p', { className: 'lede' }, 'The biggest lesson came from an animated gradient background that shifted as players scrolled. It looked atmospheric in early prototypes, but proved difficult to build and introduced accessibility problems.'),
+      h('div', { className: 'refl' },
+        h('h3', null, 'A small visual touch became a real blocker'),
+        h('p', null, 'The animated gradient repeatedly appeared as a blocker in scrum meetings. It took several sessions to behave consistently across pages, consuming more time than expected. The team had not flagged that risk before the idea was locked into the early design.'),
+        h('h3', null, 'Atmosphere cannot come at the cost of access'),
+        h('p', null, 'Testing against WCAG 2.2 showed that the gradient reduced contrast between the background and comic text, particularly during transitions. The continuously moving background also raised a pauseability concern. The team dropped the animation and kept a static, scroll-triggered version that retained the mood shift without dragging down contrast.'),
+        h(Fig, { src: A + 'animated_gradient.gif', alt: 'Screen recording of the animated gradient background reducing contrast behind comic text', label: 'Add ' + A + 'animated_gradient.gif', caption: 'The animated gradient background · Why it failed accessibility checks' }),
+        h('h3', null, 'Bring development into wireframing earlier'),
+        h('p', null, 'Next time, involve developers while ideas are still being sketched rather than after designs are signed off. Agree on fallback approaches before an effect becomes a blocker, make compromises explicit, and observe real people using the build sooner.'))));
+}
+
+function Lightbox({ item, onClose }) {
+  useEffect(() => {
+    if (!item) return;
+    const k = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
+  }, [item]);
+  if (!item) return null;
+  return h('div', { className: 'lb', role: 'dialog', 'aria-modal': 'true', 'aria-label': item.alt, onClick: onClose },
+    h('button', { className: 'lb-x', onClick: onClose, 'aria-label': 'Close image' }, '×'),
+    h('img', { src: item.src, alt: item.alt, onClick: (e) => e.stopPropagation() }),
+    item.caption && h('p', null, item.caption));
 }
 
 function App() {
-  const [img, setImg] = useState(null);
-  const F = (props) => h(Figure, { ...props, onOpen: setImg });
-  return h(React.Fragment, null,
-    h(SiteHeader), h(SubNav),
-    h('main', null,
-      h('section', { id: 'overview', className: 'cs-hero wrap' },
-        h('div', { className: 'pills-row' }, h('span', null, 'UI design & development'), h('span', null, 'Interactive narrative'), h('span', { className: 'hot' }, '14 weeks')),
-        h('h1', null, 'Who Poisoned Pippy?'),
-        h('img', { className: 'hero-img', src: A + 'homepage_main_pip.gif', alt: 'The Who Poisoned Pippy? homepage, with the title and two suspects drawn in white line art on black' }),
-        h('p', { className: 'caption' }, 'Who Poisoned Pippy? · An interactive murder mystery in the browser.'),
-        h('dl', { className: 'meta' },
-          [['Role', 'Interface Designer & Product Management support'], ['Duration', '14 weeks'], ['Tools', 'Figma · Balsamiq · Google Sheets'], ['Format', 'Browser-based interactive narrative']]
-            .map(([t, d]) => h('div', { key: t }, h('dt', null, t), h('dd', null, d)))),
-        h('div', { className: 'project-row' }, h('p', { className: 'eyebrow' }, 'The project'),
-          h('p', { className: 'lede' }, 'I co-led the website design and layout alongside a team of four, taking responsibility for project documentation and collaborating through Agile methodologies. Together, we created an interactive mystery experience where players investigate clues, interpret evidence and uncover the truth behind Pippy’s poisoning, balancing visual design, usability and gameplay to keep it engaging and intuitive.')),
-        Glance([['78%', 'final project mark'], ['On time', 'delivered by the 27 May deadline'], ['5', 'Agile sprints across 14 weeks, with a team of four'], ['Public', 'played by visitors at the Interactive Media Showcase']])),
-
-      h(Section, { id: 'opportunity', label: '01 · The opportunity', title: 'How might we make mystery feel engaging and accessible?',
-        sub: 'Create an experience where players become investigators, piecing together evidence across multiple perspectives before reaching their own conclusion.' },
-        h('h3', { className: 'h3' }, 'An interactive murder mystery, told from two sides.'),
-        h('p', { className: 'body' }, 'Players investigate the death of Pippy, a small-town mouse, by exploring comic-panel scenes and hovering a magnifying-glass tool over hidden clues to reveal them. Each discovery feeds a case file that players build up and refer back to before naming a suspect.'),
-        h('p', { className: 'body' }, 'The story splits into two playable perspectives: Madam Meowtrix, the cat, and Maximus Maxmillian, the dog. Each reveals different information about their relationship to Pippy and their possible motive, while deliberately withholding the rest.'),
-        h('p', { className: 'quote' }, '“Reading only one side isn’t enough to solve the case.”'),
-        h(Cols, { items: [['Two perspectives', 'An incomplete account from each suspect.'], ['Hidden clues', 'Comic panels with hover-to-reveal evidence.'], ['A running case file', 'Build a record as the investigation unfolds.'], ['No installation', 'Runs entirely in the browser.']] })),
-
-      h(Section, { id: 'narrative', label: '02 · Investigate', title: 'Try the case yourself',
-        sub: 'A small version of the idea. Switch perspectives, inspect the clues, then submit your verdict.' }, h(Mystery)),
-
-      h(Section, { id: 'research', label: '03 · Grounded in research', title: 'Why interactive narrative, and why two perspectives.',
-        sub: 'The concept was grounded in Murray’s (1997) framework for compelling digital narrative: agency, immersion and transformation.' },
-        h(Cols, { items: [['Agency', 'Players choose which clues to examine.'], ['Immersion', 'Scripted dialogue and scene composition place the player inside a suspect’s perspective.'], ['Transformation', 'The second perspective reveals new information and changes the player’s reading of events.']] }),
-        h('p', { className: 'body' }, 'The two-perspective structure answers what Murray calls an “encyclopedic” experience: no single viewpoint is sufficient. The full picture only emerges once both accounts have been weighed against each other, mirroring how real investigations work.'),
-        h(Cols, { items: [['The Boat', 'A story told as scrolling comic panels in a browser. This informed the chapter-by-chapter structure, preventing players from skipping ahead.', 'SBS & The Pixel Hunt · 2015'], ['Duck Detective: The Secret Salami', 'Short, character-specific dialogue carries personality, motive and unreliability without long exposition — the model for how each suspect speaks.', 'Happy Broccoli Games · 2024']] }),
-        h('div', { className: 'figs' }, h(F, { src: 'Formative_Flowchart_drawio.png', alt: 'Flowchart: pick a suspect’s perspective, see all perspectives, then pick who did the murder', caption: 'Early investigation flow · Detail from the original planning diagram.' }))),
-
-      h(Section, { id: 'process', label: '04 · Process & collaboration', title: 'Running the project like a small agile studio.',
-        sub: 'As documentation lead, I helped keep a 14-week project spanning visual art, writing, interface design and front-end development moving in parallel. Five sprints let design, scripting and development progress together instead of waiting on each other.' },
-        h('h3', { className: 'h3' }, 'My focus.'),
-        h('div', { className: 'focus' },
-          h('div', null, h('h3', null, 'Design'), h('ul', null, ['Information architecture', 'Wireframe and interface design', 'Design system creation in Figma'].map((x) => h('li', { key: x }, x)))),
-          h('div', null, h('h3', null, 'Coordination'), h('ul', null, ['Documentation and project management support', 'Sprint planning and team coordination'].map((x) => h('li', { key: x }, x))))),
-        h(Process),
-        h('h3', { className: 'h3' }, 'Keeping the whole team in view.'),
-        h('p', { className: 'body' }, 'From Sprint 2 onwards, I maintained the team’s shared task tracker in Google Sheets. Every task had a named owner, a priority and a weekly status: not started, in progress, completed or blocked. Anyone could see where the project stood and step in early when something was stuck.'),
-        h('div', { className: 'figs' }, h(F, { src: 'task_tracker.png', alt: 'Google Sheets task tracker with assignee, role, status, priority and due date columns', caption: 'Task tracker · Prioritisation, ownership and weekly status across the sprints.' }))),
-
-      h(Section, { id: 'prototypes', label: '05 · Early prototypes', title: 'From paper sketches to interface wireframes.',
-        sub: 'Before a single wireframe reached Figma, we mapped Pippy, Meowtrix and Maxmillian’s relationships and motives by hand: who lied to whom, and who had a reason to want Pippy gone.' },
-        h('div', { className: 'figs' },
-          h(F, { src: 'relationship_pip.png', alt: 'Hand-drawn relationship map linking Maximus, Meowtrix and Pippy', caption: 'Hand-mapped character relationships and motives.' }),
-          h(F, { src: 'Case_file_-2.png', alt: 'Suspect case file for Madame Meowtrix with five locked evidence slots', caption: 'Character dossier concepts · Original planning evidence.' })),
-        h(Cols, { items: [['Paper', 'Explore relationships and scene structure.'], ['Balsamiq', 'Refine homepage, chapter and case-file wireframes.'], ['Figma', 'Develop the interface prototypes.'], ['HTML/CSS', 'Carry the layout into the browser.']] }),
-        h('p', { className: 'body' }, 'The website followed the same low-tech-first approach: paper sketches of the homepage, chapter view and case file, refined into low-fidelity wireframes in Balsamiq before Figma. A 12-column grid was adopted at this stage and carried into the final HTML/CSS, cutting down on translation errors later.'),
-        h('div', { className: 'figs' }, h(F, { src: 'balsamiq_1.png', alt: 'Balsamiq wireframes: launch page, opening story and choose perspective screen, with team comments', caption: 'Low-fidelity interface wireframes · Original process evidence.' }))),
-
-      h(Section, { id: 'design-system', label: '06 · Design system', title: 'Defining the visual language before development.',
-        sub: 'Before development began, I worked with the team to define the project’s design system in Figma: colour, typography and core UI components, so everyone designing or building a page shared the same reference.' },
-        h('p', { className: 'body' }, 'The product palette uses a near-black background and dark panels for a noir tone, off-white primary text for legibility without harsh contrast, and a single deep-red accent (#C1121F) for interactive elements, highlighted names and clues. This teaches players to read red as interactive without needing instructions.'),
-        h(Palette),
-        h('div', { className: 'figs' }, h(F, { src: 'Colour_palette_idea_2-2.png', alt: 'Colour palette with hand-drawn back and switch perspectives buttons and a magnifying glass icon', caption: 'Product colour palette · Original Figma design-system evidence.' })),
-        h(Cols, { items: [['Patrick Hand', 'A handwritten comic aesthetic for the game’s expressive headings.', 'Headings'], ['Valera Round', 'Rounded body text keeps longer passages legible.', 'Body copy'], ['Quicksand', '24px action labels, with 32px where needed.', 'Calls to action']] }),
-        h('div', { className: 'type-specimen' },
-          h('p', { className: 't1' }, 'Primary heading'), h('small', null, 'Patrick Hand, 128px'),
-          h('p', { className: 't2' }, 'Secondary heading'), h('small', null, 'Patrick Hand, 64px'),
-          h('p', { className: 't3' }, 'Body text sits in Varela Round.'), h('small', null, 'Varela Round, 32px'),
-          h('p', { className: 't4' }, 'Submit your verdict'), h('small', null, 'Quicksand, 24px')),
-        h('p', { className: 'body' }, 'Base type sizes were set in Figma as fixed pixel values, then translated into fluid clamp() values in CSS. This preserved the proportional relationship between headings, subheadings and body text across screen sizes.')),
-
-      h(Section, { id: 'testing', label: '07 · Testing & learning', title: 'Watching real visitors investigate.',
-        sub: 'Who Poisoned Pippy? was exhibited at the Interactive Media Showcase, running on a public display for visitors to pick up and play without instructions from the team.' },
-        h('div', { className: 'figs' }, h(F, { src: 'whopoisonedpip_showcase.jpeg', alt: 'The game on a monitor at the showcase, with crime scene tape on a black curtain behind', caption: 'Interactive Media Showcase · Public-display play.' })),
-        h('p', { className: 'body' }, 'Watching people interact with the public build became a form of guerrilla testing: informal, unplanned usability observation of real visitors, rather than recruited participants in a structured session.'),
-        h(Cols, { items: [['The story seemed to stop.', 'Several players stalled where continuing required scrolling. There was no visual cue, arrow or partially visible panel to suggest more content below, so some assumed they had reached the end of the chapter and stopped or gave up.', 'Observation'], ['Make continuation visible.', 'If revisiting the page, add a clear scroll indicator wherever the story continues by scrolling rather than clicking. A partially visible next panel or a subtle cue would make the next step discoverable.', 'Next iteration']] })),
-
-      h(Section, { id: 'demonstration', label: '08 · Video demonstration', title: 'Video demonstration',
-        sub: 'A preview of the interactive mystery experience and its two-perspective narrative.' },
-        h('video', { className: 'demo-video', controls: true, playsInline: true, preload: 'metadata', 'aria-label': 'Screen recording of Who Poisoned Pippy? being played' },
-          h('source', { src: A + 'video_whopoisonedpippy.mp4', type: 'video/mp4' }),
-          'Your browser can’t play this video.'),
-        h('p', { className: 'caption' }, 'Walkthrough · Exploring scenes, collecting clues and submitting a verdict.')),
-
-      h(Section, { id: 'reflection', label: '09 · Reflection', title: 'Designing for accessibility and feasibility, not just aesthetics.',
-        sub: 'The biggest lesson came from an animated gradient background that shifted as players scrolled. It looked atmospheric in early prototypes, but proved difficult to build and introduced accessibility problems.' },
-        h('h3', { className: 'h3' }, 'A small visual touch became a real blocker.'),
-        h('p', { className: 'body' }, 'The animated gradient repeatedly appeared as a blocker in scrum meetings. It took several sessions to behave consistently across pages, consuming more time than expected. The team had not flagged that risk before the idea was locked into the early design.'),
-        h('h3', { className: 'h3' }, 'Atmosphere cannot come at the cost of access.'),
-        h('p', { className: 'body' }, 'Testing against WCAG 2.1 showed that the gradient reduced contrast between the background and comic text, particularly during transitions. The continuously moving background also raised a pauseability concern. The team dropped the animation and kept a static, scroll-triggered version that retained the mood shift without dragging down contrast.'),
-        h('h3', { className: 'h3' }, 'Feasibility belongs in the first conversation.'),
-        h('p', { className: 'body' }, 'A layout that looks correct in Figma does not automatically behave the same way in a framework such as Bootstrap. Utility classes override the custom clamp() sizing on the back button, and the case file did not centre correctly in HTML/CSS. Carrying a 12-column grid consistently from wireframes to Figma and CSS reduced friction, but some interface decisions needed to reflect developers’ constraints from the start.'),
-        h('h3', { className: 'h3' }, 'Bring development into wireframing earlier.'),
-        h('p', { className: 'body' }, 'Next time, involve developers while ideas are still being sketched rather than after designs are signed off. Agree on fallback approaches before an effect becomes a blocker, make compromises explicit, and observe real people using the build sooner.'),
-        h('p', { className: 'quote' }, '“What would have helped: surfacing feasibility in the same meeting as the concept, and watching real people use it sooner.”'))),
+  const [zoom, setZoom] = useState(null);
+  const active = useActive();
+  return h(Zoom.Provider, { value: setZoom },
+    h(SiteHeader), h(SubNav, { active }),
+    h('main', null, h(Page)),
     h(SiteFooter),
-    img && h(Lightbox, { img, onClose: () => setImg(null) }));
+    h(Lightbox, { item: zoom, onClose: () => setZoom(null) }));
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(h(App));
