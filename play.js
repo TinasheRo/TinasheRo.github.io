@@ -35,6 +35,10 @@ const REVIEWS = [
 ];
 
 const PROJECTS = [
+  { id: 'creative', kind: 'Motion', title: 'The Creative Society', cover: P + 'play-creative.jpg', video: M('play-creative.mp4'), alt: 'Animated banner reading The Creative Society, made for creatives', span: 8, h: '340px', start: 1.5, fit: 'contain', bg: '#f3f3f3',
+    blurb: 'A short animated banner for The Creative Society.' },
+  { id: 'ldn', kind: 'Motion', title: 'LDN Research Trust', cover: P + 'play-ldn.jpg', video: M('play-ldn.mp4'), alt: 'Vertical animated donation appeal for the LDN Research Trust', span: 4, h: '340px', start: 16, fit: 'contain', bg: '#ffffff',
+    blurb: 'A vertical donation appeal for the LDN Research Trust.' },
   { id: 'interface', kind: 'Game', title: 'The Interface Is Lying To You', tools: 'HTML · CSS · JavaScript · Figma', cover: M('interface-homepage.gif', 'theinterface.gif'), span: 8, h: '616px',
     blurb: 'A deception game that challenges how we blindly trust digital interfaces.',
     desc: 'A web-based deception game that challenges how we blindly trust digital interfaces. Inspired by early Macintosh aesthetics and anti-game design.',
@@ -44,12 +48,12 @@ const PROJECTS = [
     blurb: 'Collect the coins before time runs out. Press R to restart.' },
   { id: 'scarborough', kind: 'Motion', title: 'Scarborough Trip Edit', tools: 'Adobe Premiere Pro', cover: A + 'play-scarborough.jpg', video: M('play-scarborough.mp4', '1080p 23.98.MP4', '1080p_23_98.MP4', '1080p 23.98.mp4', '1080p_23_98.mp4'), alt: 'Edited video of a trip to Scarborough', span: 4, h: '300px',
     blurb: 'A trip to Scarborough, edited with friends.' },
-  { id: 'character', kind: '3D / Character', title: 'Character Study', tools: 'Blender · Photoshop', cover: A + 'play-character.jpg', video: M('play-character.mp4', 'character dev.mp4', 'character_dev.mp4'), alt: 'Turnaround of a 3D character model', span: 3, h: '340px',
-    blurb: 'A character modelled in 3D.' },
   { id: 'zombies', kind: 'Game', title: 'Kill All the Zombies', tools: 'Unity · C#', cover: A + 'play-zombies.jpg', video: M('play-zombies.mp4', 'Zombie Attack.mp4', 'Zombie_Attack.mp4'), alt: 'Gameplay of a first-person zombie shooter', span: 3, h: '340px',
     blurb: 'A first-person survival game with a health bar and kill count.' },
   { id: 'instagram', kind: 'Content', title: 'Social Media Edit', tools: 'Premiere Pro · Canva · Instagram', cover: A + 'play-instagram.jpg', video: M('play-instagram.mp4', 'Roseanne Hwami 50914HQ.mp4', 'Roseanne_Hwami_50914HQ.mp4'), alt: 'Vertical Instagram video for Black Heritage Student', span: 3, h: '340px',
     blurb: 'A vertical edit for Black Heritage Student.' },
+  { id: 'character', kind: '3D / Character', title: 'Character Study', tools: 'Blender · Photoshop', cover: A + 'play-character.jpg', video: M('play-character.mp4', 'character dev.mp4', 'character_dev.mp4'), alt: 'Turnaround of a 3D character model', span: 3, h: '340px',
+    blurb: 'A character modelled in 3D.' },
   { id: 'capcut', kind: 'Content', title: 'CapCut Edit', tools: 'Premiere Pro · Canva · CapCut', cover: A + 'play-capcut.jpg', video: M('play-capcut.mp4', 'Sequence 01_4.mp4', 'Sequence_01_4.mp4'), alt: 'Vertical edit made in CapCut', span: 3, h: '340px',
     blurb: 'A short vertical edit built in CapCut.' },
 ];
@@ -65,18 +69,31 @@ function Header() {
 
 function Card({ p, onOpen }) {
   const vid = useRef(null);
-  const go = () => { const v = vid.current; v && v.play && v.play().catch(() => {}); };
-  const stop = () => { const v = vid.current; if (v) { v.pause(); v.currentTime = 2; } };
-  return h('li', { style: { '--h': p.h, '--span': p.span } },
+  // each tile takes the real shape of its video, measured once it loads
+  const [ratio, setRatio] = useState(['ldn', 'instagram', 'capcut'].includes(p.id) ? 9 / 16 : 16 / 9);
+  const measure = (w, height) => { if (w && height) setRatio(w / height); };
+  // videos run on their own while on screen; with reduced motion they play only on hover or focus
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const play = () => { const v = vid.current; if (v) { v.muted = true; v.play().catch(() => {}); } };
+  const go = () => { still && play(); };
+  const stop = () => { still && vid.current && vid.current.pause(); };
+  useEffect(() => {
+    const v = vid.current;
+    if (!v || still) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()), { threshold: 0.15 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  return h('li', { className: 'pl-i-' + p.id, style: { '--r': ratio, '--fit': p.fit, '--bg': p.bg } },
     h('button', { type: 'button', className: 'pl-card', onClick: (e) => onOpen(p, e.currentTarget), onMouseEnter: go, onMouseLeave: stop, onFocus: go, onBlur: stop,
       'aria-haspopup': 'dialog', 'aria-label': (p.itch ? 'Open ' : 'Watch ') + p.title },
       h('span', { className: 'fig' },
         p.itch
-          ? h(Img, { srcs: p.cover, alt: '', loading: 'lazy' })
-          : h('video', { ref: vid, muted: true, loop: true, playsInline: true, preload: 'metadata', poster: p.cover, 'aria-hidden': 'true' }, sources(p.video, '#t=2'))),
+          ? h(Img, { srcs: p.cover, alt: '', loading: 'lazy', onLoad: (e) => measure(e.target.naturalWidth, e.target.naturalHeight) })
+          : h('video', { ref: vid, onLoadedMetadata: (e) => measure(e.target.videoWidth, e.target.videoHeight), muted: true, loop: true, autoPlay: !still, playsInline: true, preload: 'metadata', poster: p.cover, 'aria-hidden': 'true' }, sources(p.video))),
       h('span', { className: 'ov' },
         h('span', { className: 'ttl' }, p.title),
-        h('span', { className: 'tags' }, p.kind + ' · ' + p.tools),
+        h('span', { className: 'tags' }, [p.kind, p.tools].filter(Boolean).join(' · ')),
         h('span', { className: 'cta' }, p.itch ? 'View project ↗' : 'Watch ▶'))));
 }
 
@@ -144,7 +161,7 @@ function Modal({ p, onClose }) {
       p.desc && h('p', { className: 'desc' }, p.desc),
       p.video && h(VideoPlayer, { srcs: p.video, poster: typeof p.cover === 'string' ? p.cover : undefined, label: p.alt }),
       p.itch && h(InterfaceBody, { p, onZoom: setZoom }),
-      !p.itch && h('p', { className: 'desc' }, p.blurb + ' ' + p.tools + '.')),
+      !p.itch && h('p', { className: 'desc' }, p.tools ? p.blurb + ' ' + p.tools + '.' : p.blurb)),
     zoom && h('div', { className: 'pl-zoom', onClick: () => setZoom(null) }, h(Img, { srcs: zoom.srcs, alt: zoom.alt })));
 }
 
@@ -161,7 +178,8 @@ function App() {
         h('p', { className: 'pl-sub' }, 'Games, video and character experiments beyond the case studies. Select any one to open it.')),
       h('section', { className: 'pl-sec' },
         h('div', { className: 'wrap' },
-          h('ul', { className: 'pl-grid' }, PROJECTS.map((p) => h(Card, { key: p.id, p, onOpen: show })))))),
+          h('div', { className: 'pl-grid' }, [[0, 2], [2, 5], [5, 9]].map(([a, b]) =>
+            h('ul', { key: a, className: 'pl-row' }, PROJECTS.slice(a, b).map((p) => h(Card, { key: p.id, p, onOpen: show })))))))),
     h(SiteFooter),
     open && h(Modal, { p: open, onClose: close }));
 }
