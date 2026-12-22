@@ -17,12 +17,12 @@ const EXPERIENCE = [
 ];
 
 const TOOLS = [
-  { name: 'Adobe Creative Suite', time: '2 years', text: 'Experience using Photoshop and Adobe Premiere Pro.', href: '#' },
-  { name: 'Figma', time: '3+ years', text: 'Experience designing in Figma.', href: 'index.html#work' },
-  { name: 'Front End Development', time: '1 year', text: 'Using Visual Studio Code, including HTML, CSS and JS.', href: 'index.html#work' },
-  { name: 'Blender', time: '2+ years', text: 'Experience using Blender.', href: '#' },
-  { name: 'Content Creation', time: '7 months', text: 'Experience in content creation.', href: '#' },
-  { name: 'Marketing', time: '3 months', text: 'Experience in digital marketing.', href: '#' },
+  { name: 'Adobe Creative Suite', time: '2 years', text: 'Experience using Photoshop and Adobe Premiere Pro.' },
+  { name: 'Figma', time: '3+ years', text: 'Experience designing in Figma.' },
+  { name: 'Front End Development', time: '1 year', text: 'Using Visual Studio Code, including HTML, CSS and JS.' },
+  { name: 'Blender', time: '2+ years', text: 'Experience using Blender.' },
+  { name: 'Marketing', time: '3 months', text: 'Experience in digital marketing.' },
+  { name: 'Agile Methodologies', time: '6 months', text: 'Working in sprints and tracking tasks with Jira.' },
 ];
 
 
@@ -74,9 +74,12 @@ function Header() {
 }
 
 function Hero() {
-  return h('section', { id: 'overview', className: 'wrap about-hero' },
+  const blobs = React.useRef(null);
+  useHeroBlobs(blobs);
+  return h('div', { className: 'blob-bg' },
+    h('div', { className: 'blobs', ref: blobs, 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+    h('section', { id: 'overview', className: 'wrap about-hero' },
     h('div', null,
-      h('p', { className: 'eyebrow' }, 'About me / In full bloom'),
       h('h1', null, 'Meet Roseanne', h('svg', { className: 'flourish', viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' },
         [0, 60, 120, 180, 240, 300].map((d) => h('path', { key: d, d: 'M12 12 L11 1.5 Q17 4 12 12 Z', transform: 'rotate(' + d + ' 12 12)' })))),
       h('h2', null, 'A curious product designer, built to solve real problems.'),
@@ -90,7 +93,7 @@ function Hero() {
           if (i < PHOTOS.length) { e.currentTarget.dataset.try = i; e.currentTarget.src = PHOTOS[i]; }
         },
       }),
-      h('figcaption', null, 'The tools are ingredients. People come first.')));
+      h('figcaption', null, 'The tools are ingredients. People come first.'))));
 }
 
 function Approach() {
@@ -99,8 +102,8 @@ function Approach() {
       h('p', { className: 'eyebrow' }, '01 / My approach'),
       h('h2', null, 'People first. Possibilities next.'),
       h('div', { className: 'two' },
-        h('p', null, 'I’m a Product Designer who enjoys transforming complex problems into intuitive digital experiences. My work combines user research, interaction design and front-end development to bridge the gap between understanding users and building solutions that make a real difference.'),
-        h('p', null, 'Beyond designing interfaces, I love bringing ideas to life through storytelling and communication. I’m currently helping the LDN Research Trust grow its presence on LinkedIn and TikTok, using content to raise awareness, connect with new audiences and support fundraising efforts. Whether I’m designing an interface or creating a campaign, my goal is always the same: understand people first and create experiences that leave a lasting impact.'))));
+        h('p', null, 'I’m a Product Designer who enjoys turning messy data and complex workflows into clear, meaningful experiences. I bring together marketing, UX/UI design and front-end development to connect what people need with solutions that make a real difference'),
+        h('p', null, 'My design philosophy grew from studying Psychology at A level: understand people first, then design around what they need. I bring that curiosity to my role as Lead UX Designer for Foxlove Revenue, turning user insights into clear, useful experiences. As a Marketing Assistant at the University of York, I use storytelling to connect with prospective students and make information more engaging.'))));
 }
 
 function Experience() {
@@ -123,6 +126,7 @@ const MOMENTS = [
   { img: 'assets/gallery-black-access.jpg', tag: 'Black Access', title: 'The Black Access team', text: 'With the Black Access team, where I worked as a content creator.', alt: 'The Black Access team standing together in a group on the lawn outside a university building' },
   { img: 'assets/gallery-showcase-2026.jpg', tag: 'Showcase 2026', title: 'My work on show', text: 'Setting up my project for visitors to play at the Interactive Media Showcase.', alt: 'A computer station with a Who Poisoned Pippy? title screen, crime scene tape and newspaper clippings on a dark curtain' },
   { img: 'assets/gallery-open-day.jpg', tag: 'Open Day', title: 'Presented to future students', text: 'My project on the Interactive Media stand, alongside course information for prospective students.', alt: 'The Interactive Media Open Day stand with project boards, a laptop and course information on a table' },
+  { img: 'assets/gallery-ycc-committee.jpg', tag: 'Christmas Dinner 2026', title: 'York Community Consulting committee', text: 'Sharing a festive dinner with the whole committee.', alt: 'The York Community Consulting committee in formal dress beside a Christmas tree, with an arrow labelled Me pointing to Roseanne near the back' },
 ];
 
 function Gallery() {
@@ -177,8 +181,7 @@ function Toolkit() {
           h('article', { className: 'card' },
             h('h3', null, t.name),
             h('span', { className: 'pill-sm' }, t.time),
-            h('p', null, t.text),
-            h('a', { className: 'more', href: t.href }, 'Check out my examples →')))))));
+            h('p', null, t.text)))))));
 }
 
 function App() {

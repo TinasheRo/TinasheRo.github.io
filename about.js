@@ -26,41 +26,6 @@ const TOOLS = [
 ];
 
 
-const SECTIONS = [
-  { id: 'overview', nav: 'Overview' },
-  { id: 'approach', nav: '01 / My approach' },
-  { id: 'experience', nav: '02 / Experience' },
-  { id: 'moments', nav: '03 / Moments' },
-  { id: 'toolkit', nav: '04 / Creative toolkit' },
-];
-
-function useActive() {
-  const [active, setActive] = React.useState('overview');
-  React.useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: '-25% 0px -65% 0px' });
-    SECTIONS.forEach((s) => { const el = document.getElementById(s.id); el && io.observe(el); });
-    return () => io.disconnect();
-  }, []);
-  return active;
-}
-
-function SubNav({ active }) {
-  const [pct, setPct] = React.useState(0);
-  React.useEffect(() => {
-    const f = () => { const d = document.documentElement; setPct((d.scrollTop / (d.scrollHeight - d.clientHeight)) * 100); };
-    f(); addEventListener('scroll', f, { passive: true });
-    return () => removeEventListener('scroll', f);
-  }, []);
-  return h('div', { className: 'subnav' },
-    h('div', { className: 'wrap subnav-row' },
-      h('a', { className: 'back', href: 'index.html' }, '← Back'),
-      h('nav', { 'aria-label': 'Page sections' },
-        SECTIONS.map((s) => h('a', { key: s.id, href: '#' + s.id, className: active === s.id ? 'on' : '', 'aria-current': active === s.id ? 'true' : undefined }, s.nav)))),
-    h('div', { className: 'bar', style: { width: pct + '%' } }));
-}
-
 function Header() {
   return h('header', { className: 'site-header wrap' },
     h('a', { className: 'brand', href: 'index.html', 'aria-label': 'Rose + Anne, home' },
@@ -80,7 +45,6 @@ function Hero() {
     h('div', { className: 'blobs', ref: blobs, 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
     h('section', { id: 'overview', className: 'wrap about-hero' },
     h('div', null,
-      h('p', { className: 'eyebrow' }, 'About me / In full bloom'),
       h('h1', null, 'Meet Roseanne', h('svg', { className: 'flourish', viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': 'true' },
         [0, 60, 120, 180, 240, 300].map((d) => h('path', { key: d, d: 'M12 12 L11 1.5 Q17 4 12 12 Z', transform: 'rotate(' + d + ' 12 12)' })))),
       h('h2', null, 'A curious product designer, built to solve real problems.'),
@@ -127,6 +91,7 @@ const MOMENTS = [
   { img: 'assets/gallery-black-access.jpg', tag: 'Black Access', title: 'The Black Access team', text: 'With the Black Access team, where I worked as a content creator.', alt: 'The Black Access team standing together in a group on the lawn outside a university building' },
   { img: 'assets/gallery-showcase-2026.jpg', tag: 'Showcase 2026', title: 'My work on show', text: 'Setting up my project for visitors to play at the Interactive Media Showcase.', alt: 'A computer station with a Who Poisoned Pippy? title screen, crime scene tape and newspaper clippings on a dark curtain' },
   { img: 'assets/gallery-open-day.jpg', tag: 'Open Day', title: 'Presented to future students', text: 'My project on the Interactive Media stand, alongside course information for prospective students.', alt: 'The Interactive Media Open Day stand with project boards, a laptop and course information on a table' },
+  { img: 'assets/gallery-ycc-committee.jpg', tag: 'Christmas Dinner 2026', title: 'York Community Consulting committee', text: 'Sharing a festive dinner with the whole committee.', alt: 'The York Community Consulting committee in formal dress beside a Christmas tree, with an arrow labelled Me pointing to Roseanne near the back' },
 ];
 
 function Gallery() {
@@ -185,9 +150,8 @@ function Toolkit() {
 }
 
 function App() {
-  const active = useActive();
   return h(React.Fragment, null,
-    h(Header), h(SubNav, { active }),
+    h(Header),
     h('main', null, h(Hero), h(Approach), h(Experience), h(Gallery), h(Toolkit)),
     h(SiteFooter));
 }
